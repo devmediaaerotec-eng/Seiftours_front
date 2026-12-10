@@ -12,6 +12,35 @@ import './missions.css';
 
 const LEG = { aller: 'Aller', retour: 'Retour' };
 
+/** Ce que le chauffeur a fait depuis son espace (application Facturation) : vu, démarré, compte rendu. */
+function DriverFollowUp({ m }) {
+  const steps = [
+    ['Bien reçu', m.driver_ack_at],
+    ['Démarrée', m.driver_started_at],
+  ];
+  return (
+    <section className="span-2">
+      <h4>Suivi du chauffeur</h4>
+      <div className="kv driver-follow">
+        {steps.map(([label, at]) => (
+          <span key={label} className={`badge ${at ? 'ok' : 'muted'}`} title={at ? fmtDateTime(at) : 'Pas encore'}>
+            {label}{at ? ` · ${fmtDateTime(at)}` : ''}
+          </span>
+        ))}
+        {m.driver_report
+          ? <span className={`badge ${m.driver_report === 'done' ? 'ok' : 'bad'}`}>
+              Compte rendu : {m.driver_report === 'done' ? 'effectuée' : 'non effectuée'} · {fmtDateTime(m.driver_reported_at)}
+            </span>
+          : <span className="badge muted">Pas de compte rendu</span>}
+      </div>
+      {m.driver_report_note && <div className="note-box">« {m.driver_report_note} »</div>}
+      {m.driver_report && !m.controlled && (
+        <p className="muted small">À confirmer par le contrôle (« Contrôler… »).</p>
+      )}
+    </section>
+  );
+}
+
 export default function MissionDetail({ id, onEdit, onControl, onNotice, onDuplicate, onClose }) {
   const toast = useToast();
   const { can } = useAuth();
@@ -175,6 +204,7 @@ export default function MissionDetail({ id, onEdit, onControl, onNotice, onDupli
               : <span className="muted">Pas encore contrôlée</span>}
           </div>
         </section>
+        <DriverFollowUp m={m} />
         {m.control_note && (
           <section className="span-2">
             <h4>{cancelled ? "Motif d'annulation" : 'Note de contrôle'}</h4>
@@ -216,7 +246,7 @@ export default function MissionDetail({ id, onEdit, onControl, onNotice, onDupli
           <li key={e.id}>
             <strong>{e.summary}</strong>
             {e.note && <div className="muted">« {e.note} »</div>}
-            <small className="muted">{e.staff_name || 'Système'} · {fmtDateTime(e.created_at)}</small>
+            <small className="muted">{e.staff_name || (/chauffeur/i.test(e.summary) && e.event_type === 'notice' ? 'Chauffeur (espace chauffeur)' : 'Système')} · {fmtDateTime(e.created_at)}</small>
           </li>
         ))}
       </ul>

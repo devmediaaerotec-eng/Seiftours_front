@@ -151,3 +151,5 @@
 @media (min-width: 900px) {
   .both-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+/* suivi du chauffeur (espace chauffeur de l'application Facturation) */
+.driver-follow { display: flex; flex-wrap: wrap; gap: 6px; }
