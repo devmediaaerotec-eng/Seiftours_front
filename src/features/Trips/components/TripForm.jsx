@@ -373,7 +373,7 @@ export default function TripForm({ defaultValues, options, isNew, allowedTypes, 
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {images.fields.map((f, i) => (
                   <div key={f.id} className="overflow-hidden rounded-xl border border-slate-200">
-                    <div className="relative aspect-video bg-slate-100">
+                    <div className="relative aspect-video overflow-hidden bg-slate-100">
                       <img src={assetUrl(gallery?.[i]?.url)} alt="" className="size-full object-cover" />
                       <span className="absolute left-2 top-2 rounded-full bg-slate-900/70 px-2 py-0.5 text-xs font-medium text-white">{i + 1}</span>
                     </div>

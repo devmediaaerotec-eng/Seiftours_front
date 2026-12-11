@@ -47,7 +47,7 @@ function TripCard({ r, base, menu, onFeature }) {
 
   return (
     <article className={cn('flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200/70 transition hover:shadow-md', !r.is_active && 'bg-slate-50/60')}>
-      <div className="relative aspect-[16/10] bg-slate-100">
+      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         <Link to={`${base}/${r.id}`} className="block size-full" aria-label={r.title}>
           {r.image_url ? (
             <img src={assetUrl(r.image_url)} alt="" loading="lazy" className={cn('size-full object-cover', !r.is_active && 'grayscale')} />

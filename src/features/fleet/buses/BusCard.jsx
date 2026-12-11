@@ -18,7 +18,7 @@ export default function BusCard({ b, menu, onEdit }) {
 
   return (
     <article className={cn('flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200/70 transition hover:shadow-md', !b.is_active && 'opacity-80')}>
-      <div className="relative aspect-[16/10] bg-slate-100">
+      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         {b.image_url ? (
           <img src={assetUrl(b.image_url)} alt={`Bus ${b.code}`} loading="lazy" className="size-full object-cover" />
         ) : (
