@@ -44,7 +44,7 @@ export default function ImageUpload({ value, onChange, folder = 'trips', variant
       {value ? (
         <div className={cn('flex gap-4', avatar ? 'items-center' : 'flex-col items-start')}>
           <img src={assetUrl(value)} alt="Aperçu"
-               className={cn('border border-slate-200 object-cover', avatar ? 'size-24 rounded-full' : 'max-h-56 w-full max-w-sm rounded-xl')} />
+               className={cn('border border-slate-200 object-cover', avatar ? 'size-24 rounded-full' : 'aspect-[16/10] w-full max-w-sm rounded-xl')} />
           <div className="flex gap-2">
             <Button size="sm" variant="secondary" icon={Upload} loading={busy} onClick={() => input.current?.click()}>Remplacer</Button>
             <Button size="sm" variant="ghost" icon={Trash2} disabled={busy} onClick={() => onChange('')}>Retirer</Button>
