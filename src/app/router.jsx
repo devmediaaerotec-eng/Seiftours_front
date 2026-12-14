@@ -28,7 +28,6 @@ const Alerts            = lazy(() => import('@/features/fleet/alerts/AlertsPage'
 const TransportRequests = lazy(() => import('@/features/fleet/transport/TransportRequestsPage'));
 const Staff             = lazy(() => import('@/features/staff/StaffPage'));
 const Settings          = lazy(() => import('@/features/settings/SettingsPage'));
-const SupplierPayments  = lazy(() => import('@/features/supplier-payments/pages/SupplierPaymentsPage'));
 const TripRequests      = lazy(() => import('@/features/trip-requests/pages/TripRequestsPage'));
 const FlightRequests    = lazy(() => import('@/features/flight-requests/FlightRequestsPage'));
 const Contact           = lazy(() => import('@/features/contact-messages/ContactMessagesPage'));
@@ -85,8 +84,8 @@ export const router = createBrowserRouter([
       { path: 'destinations',     element: guard('destinations.manage', <Destinations />) },
       { path: 'regions',          element: guard('destinations.manage', <Regions />) },
 
-      { path: 'supplier-payments', element: guard('supplier_payments.read', <SupplierPayments />) },
 
+      
       { path: 'fleet/live',            element: guard('fleet.track', <LiveMap />) },
       { path: 'fleet/missions',         element: guard('fleet.read', <MissionsWeek />) },
       { path: 'fleet/missions/control', element: guard('fleet.read', <MissionsControl />) },

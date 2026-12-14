@@ -12,8 +12,7 @@ import './missions.css';
 
 const LEG = { aller: 'Aller', retour: 'Retour' };
 
-/** Ce que le chauffeur a fait depuis son espace (application Facturation) : vu, démarré, compte rendu. */
-function DriverFollowUp({ m }) {
+ function DriverFollowUp({ m }) {
   const steps = [
     ['Bien reçu', m.driver_ack_at],
     ['Démarrée', m.driver_started_at],

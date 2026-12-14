@@ -168,7 +168,7 @@ export default function TransportRequestsPage() {
 
   return (
     <>
-      <PageHeader title="Demandes de location" description="Demandes de devis envoyées depuis la page Transport du site." />
+      <PageHeader title="Demandes de location"   />
 
       <StatCards items={[
         { label: 'Nouvelles', value: s?.new, icon: Inbox, tone: s?.new ? 'warn' : undefined, active: status === 'new', onClick: () => update({ status: 'new', page: '' }) },

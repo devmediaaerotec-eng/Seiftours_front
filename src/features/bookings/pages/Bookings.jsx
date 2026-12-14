@@ -107,7 +107,7 @@ export default function Bookings() {
   return (
     <>
       <PageHeader title="Réservations hôtels"
-                  description="Demandes de réservation envoyées depuis le site : vérifiez la disponibilité, appelez le client, puis confirmez ou refusez." />
+                    />
 
       <FilterBar className="mb-3">
         <SearchBox value={search} onChange={setSearch} onSubmit={() => update({ q: search.trim(), page: '' })}

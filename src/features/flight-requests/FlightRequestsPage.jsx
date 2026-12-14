@@ -186,7 +186,7 @@ export default function FlightRequestsPage() {
   return (
     <>
       <PageHeader title="Demandes de vols"
-                  description="Demandes envoyées depuis la page Vols du site (aucune réservation automatique) : proposez des vols et un prix au client." />
+                   />
 
       <StatCards items={[
         { label: 'À traiter', value: s?.pending_confirmation, icon: Inbox, tone: s?.pending_confirmation ? 'warn' : undefined,

@@ -151,7 +151,7 @@ export default function BusesPage() {
     <>
       <PageHeader
         title="Bus"
-        description="Votre parc de minibus et microbus, leurs documents et leur chauffeur attitré."
+         
         action={canWrite && <Button icon={Plus} onClick={() => setEditing(null)}>Nouveau bus</Button>}
       />
 

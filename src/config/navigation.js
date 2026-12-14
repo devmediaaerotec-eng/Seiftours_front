@@ -23,9 +23,7 @@ export const NAV = [
     { label: 'Destinations', to: '/destinations', icon: MapPin, perm: 'destinations.manage' },
     { label: 'Régions de circuits', to: '/regions', icon: Compass, perm: 'destinations.manage' },
   ]},
-  { section: 'Finance', items: [
-    { label: 'Règlements fournisseurs', to: '/supplier-payments', icon: Landmark, perm: 'supplier_payments.read' },
-  ]},
+   
   { section: 'Flotte', items: [
     { label: 'Clients', to: '/clients', icon: Building2, perm: 'fleet.read' },
     { label: 'Suivi en direct', to: '/fleet/live', icon: Radar, perm: 'fleet.track' },

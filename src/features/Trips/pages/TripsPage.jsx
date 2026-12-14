@@ -24,12 +24,12 @@ import { trips, useDuplicateTrip, useTripFlags } from '../resource';
 const SCOPES = {
   packages: {
     title: 'Voyages organisés', base: '/trips', newLabel: 'Nouveau voyage', icon: Plane,
-    description: 'Omra et voyages organisés proposés sur le site, avec leurs départs et leurs tarifs.',
+    
     query: (type) => ({ types: type || 'omra,organized' }),
   },
   circuits: {
     title: 'Circuits', base: '/circuits', newLabel: 'Nouveau circuit', icon: Route,
-    description: 'Circuits en Tunisie par région : programme jour par jour, départs et tarifs.',
+     
     query: () => ({ type: 'circuit' }),
   },
 };

@@ -252,7 +252,7 @@ export default function AlertsPage() {
     <>
       <PageHeader
         title="Alertes"
-        description="Situations à surveiller : documents, contrôles, programmes non envoyés, incidents signalés."
+         
         action={canManage && (
           <>
             <Button variant="secondary" icon={RefreshCw} loading={run.isPending} onClick={check}>Vérifier maintenant</Button>

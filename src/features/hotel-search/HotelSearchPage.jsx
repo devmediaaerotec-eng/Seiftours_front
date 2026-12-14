@@ -308,7 +308,7 @@ export default function HotelSearchPage() {
     <>
       <PageHeader
         title="Recherche hôtels"
-        description="Tarifs MyGo en direct avec votre marge : comparez, filtrez et envoyez la meilleure offre au client."
+         
       />
 
       {catalog.isError && <Alert tone="bad" className="mb-4">{errText(catalog.error)}</Alert>}

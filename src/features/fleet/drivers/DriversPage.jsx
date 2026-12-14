@@ -159,7 +159,7 @@ export default function DriversPage() {
     <>
       <PageHeader
         title="Chauffeurs"
-        description="Vos chauffeurs et le bus qui leur est attribué."
+        
         action={canWrite && <Button icon={Plus} onClick={() => setEditing(null)}>Nouveau chauffeur</Button>}
       />
 
