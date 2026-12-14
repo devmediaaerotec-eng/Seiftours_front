@@ -14,9 +14,9 @@ import { bookings } from '../resource';
 
 const pct = (b) => (b.total_millimes > 0 ? Math.min(100, Math.round((b.paid_millimes / b.total_millimes) * 100)) : 0);
 
-// Statuts du parcours « demande de réservation » d'abord, puis les anciens statuts (devis agence, paiement en ligne)
-const PILL_ORDER = ['pending_confirmation', 'contacted', 'confirmed', 'rejected', 'cancelled',
-  'pending_agency', 'awaiting_payment', 'paid', 'confirming', 'payment_failed', 'failed', 'expired'];
+// Statuts du parcours « demande de réservation », le seul actif (paiement en ligne désactivé).
+// Les anciens statuts restent visibles dans « Toutes » et dans le tableau.
+const PILL_ORDER = ['pending_confirmation', 'contacted', 'confirmed', 'rejected', 'cancelled'];
 
 function PayCell({ b, compact }) {
   if (b.mode === 'request' && !(b.paid_millimes > 0)) {
@@ -26,7 +26,9 @@ function PayCell({ b, compact }) {
 }
 
 function StatusPills({ value, onChange }) {
-  const items = [['', 'Toutes'], ...PILL_ORDER.filter((k) => STATUS[k]).map((k) => [k, STATUS[k].label])];
+  // un ancien statut ouvert par un lien garde sa pastille
+  const keys = value && !PILL_ORDER.includes(value) ? [...PILL_ORDER, value] : PILL_ORDER;
+  const items = [['', 'Toutes'], ...keys.filter((k) => STATUS[k]).map((k) => [k, STATUS[k].label])];
   return (
     <div className="-mx-4 mb-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
       <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
