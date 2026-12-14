@@ -9,6 +9,7 @@ import PortalLayout from '@/features/portal/PortalLayout';
 // ---------- Administration ----------
 const Dashboard         = lazy(() => import('@/features/dashboard/DashboardPage'));
 const Bookings          = lazy(() => import('@/features/bookings/pages/Bookings'));
+const HotelSearch       = lazy(() => import('@/features/hotel-search/HotelSearchPage'));
 const BookingDetail     = lazy(() => import('@/features/bookings/pages/BookingDetail'));
 const Trips             = lazy(() => import('@/features/Trips/pages/TripsPage'));
 const TripEditPage      = lazy(() => import('@/features/Trips/pages/TripEditPage'));
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Dashboard /> },
 
+      { path: 'hotel-search',        element: guard('bookings.read', <HotelSearch />) },
       { path: 'bookings',            element: guard('bookings.read', <Bookings />) },
       { path: 'bookings/:reference', element: guard('bookings.read', <BookingDetail />) },
       { path: 'trip-requests',       element: guard('trips.manage', <TripRequests />) },

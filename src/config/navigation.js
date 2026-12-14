@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, CalendarCheck, Plane, Route, Tag, MapPin, Building2,
-  Radar, Bus, UserRound, Compass, BellRing, Users, Settings, Inbox, Ticket, Landmark, MessageSquare, PlaneTakeoff,
+  Radar, Bus, UserRound, Compass, BellRing, Users, Settings, Inbox, Ticket, Landmark, MessageSquare, PlaneTakeoff, Hotel,
 } from 'lucide-react';
 
 export const NAV = [
@@ -8,6 +8,7 @@ export const NAV = [
     { label: 'Tableau de bord', to: '/', icon: LayoutDashboard, end: true },
   ]},
   { section: 'Ventes', items: [
+    { label: 'Recherche hôtels', to: '/hotel-search', icon: Hotel, perm: 'bookings.read' },
     { label: 'Réservations hôtels', to: '/bookings', icon: CalendarCheck, perm: 'bookings.read' },
     { label: 'Demandes de vols', to: '/flight-requests', icon: PlaneTakeoff, perm: 'bookings.read' },
     { label: 'Réservations voyages', to: '/trip-requests', icon: Ticket, perm: 'trips.manage' },
