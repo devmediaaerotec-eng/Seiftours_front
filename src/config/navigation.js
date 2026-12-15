@@ -11,7 +11,7 @@ export const NAV = [
     { label: 'Recherche hôtels', to: '/hotel-search', icon: Hotel, perm: 'bookings.read' },
     { label: 'Réservations hôtels', to: '/bookings', icon: CalendarCheck, perm: 'bookings.read' },
     { label: 'Demandes de vols', to: '/flight-requests', icon: PlaneTakeoff, perm: 'bookings.read' },
-    { label: 'Réservations voyages', to: '/trip-requests', icon: Ticket, perm: 'trips.manage' },
+    { label: 'Réservations voyages', to: '/trip-requests', icon: Ticket, perm: 'bookings.read' },
   ]},
   { section: 'Clients', items: [
     { label: 'Messages des clients', to: '/contact', icon: MessageSquare, perm: 'contacts.read' },
