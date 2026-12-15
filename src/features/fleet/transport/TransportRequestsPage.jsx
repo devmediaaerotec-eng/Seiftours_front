@@ -87,7 +87,7 @@ function TreatModal({ row, onClose }) {
   );
 }
 
-function RequestCard({ r, canManage, onTreat }) {
+function RequestCard({ r, canManage, canPlan, onTreat }) {
   const s = STATUS[r.status] ?? STATUS.new;
   const digits = String(r.client_phone ?? '').replace(/\D/g, '');
   const a = r.availability;
@@ -138,7 +138,7 @@ function RequestCard({ r, canManage, onTreat }) {
         <Button as="a" href={`tel:${r.client_phone}`} variant="secondary" size="sm" icon={Phone}>{r.client_phone}</Button>
         {digits && <Button as="a" href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm" icon={MessageCircle}>WhatsApp</Button>}
         {r.client_email && <Button as="a" href={`mailto:${r.client_email}`} variant="secondary" size="sm" icon={Mail}>E-mail</Button>}
-        <Button as={Link} to={`/fleet/missions?start=${ymdOf(r.starts_at)}`} variant="ghost" size="sm" icon={CalendarDays}>Voir le planning</Button>
+        {canPlan && <Button as={Link} to={`/fleet/missions?start=${ymdOf(r.starts_at)}`} variant="ghost" size="sm" icon={CalendarDays}>Voir le planning</Button>}
         {canManage && <Button size="sm" icon={Pencil} className="sm:ml-auto" onClick={() => onTreat(r)}>Traiter</Button>}
       </div>
     </article>
@@ -147,7 +147,8 @@ function RequestCard({ r, canManage, onTreat }) {
 
 export default function TransportRequestsPage() {
   const { can } = useAuth();
-  const canManage = can('missions.manage');
+  const canManage = can(['missions.manage', 'bookings.write']);
+  const canPlan = can('fleet.read');
   const [params, setParams] = useSearchParams();
   const status = params.get('status') || '';
   const q = params.get('q') || '';
@@ -190,7 +191,7 @@ export default function TransportRequestsPage() {
       )}
 
       <div className="space-y-3">
-        {items.map((r) => <RequestCard key={r.id} r={r} canManage={canManage} onTreat={setTreating} />)}
+        {items.map((r) => <RequestCard key={r.id} r={r} canManage={canManage} canPlan={canPlan} onTreat={setTreating} />)}
       </div>
 
       <Pagination page={page} total={data?.total ?? 0} limit={data?.limit ?? 10} onChange={(p) => update({ page: p > 1 ? String(p) : '' })} />

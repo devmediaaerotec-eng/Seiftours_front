@@ -32,13 +32,13 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Droit d'accès : le super_admin a tous les droits, les autres rôles
-  // doivent avoir la permission dans leur liste (ou le joker '*').
+  // doivent avoir la permission dans leur liste (ou le joker '*'). Une liste = au moins un de ces droits.
   const can = useCallback(
     (perm) => {
       if (!user) return false;
       if (user.role === 'super_admin') return true;
       const list = user.permissions;
-      return Array.isArray(list) && (list.includes('*') || list.includes(perm));
+      return Array.isArray(list) && (list.includes('*') || [].concat(perm).some((p) => list.includes(p)));
     },
     [user]
   );

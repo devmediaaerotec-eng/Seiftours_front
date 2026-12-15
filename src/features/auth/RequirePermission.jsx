@@ -22,7 +22,7 @@ export default function RequirePermission({ perm, children }) {
 
       <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs text-slate-600">
         {user && <span className="rounded-full bg-slate-100 px-3 py-1">{user.fullName} · {user.role}</span>}
-        <span className="rounded-full bg-slate-100 px-3 py-1">Droit requis : <code className="font-mono">{perm}</code></span>
+        <span className="rounded-full bg-slate-100 px-3 py-1">Droit requis : <code className="font-mono">{[].concat(perm).join(' ou ')}</code></span>
       </div>
 
       <div className="mt-8 flex w-full flex-col gap-2 sm:w-auto sm:flex-row">

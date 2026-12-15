@@ -28,7 +28,7 @@ export const NAV = [
     { label: 'Clients', to: '/clients', icon: Building2, perm: 'fleet.read' },
     { label: 'Suivi en direct', to: '/fleet/live', icon: Radar, perm: 'fleet.track' },
     { label: 'Missions', to: '/fleet/missions', icon: Route, perm: 'fleet.read' },
-    { label: 'Demandes de location', to: '/fleet/transport', icon: Inbox, perm: 'fleet.read' },
+    { label: 'Demandes de location', to: '/fleet/transport', icon: Inbox, perm: ['fleet.read', 'bookings.read'] },
     { label: 'Bus', to: '/fleet/buses', icon: Bus, perm: 'fleet.read' },
     { label: 'Chauffeurs', to: '/fleet/drivers', icon: UserRound, perm: 'fleet.read' },
     { label: 'Alertes', to: '/fleet/alerts', icon: BellRing, perm: 'alerts.read' },

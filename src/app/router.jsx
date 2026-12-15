@@ -65,7 +65,7 @@ export const router = createBrowserRouter([
       { path: 'bookings/:reference', element: guard('bookings.read', <BookingDetail />) },
       { path: 'trip-requests',       element: guard('bookings.read', <TripRequests />) },
       { path: 'flight-requests',     element: guard('bookings.read', <FlightRequests />) },
-      { path: 'fleet/transport',     element: guard('fleet.read', <TransportRequests />) },
+      { path: 'fleet/transport',     element: guard(['fleet.read', 'bookings.read'], <TransportRequests />) },
 
       { path: 'clients', element: guard('fleet.read', <ClientsPage />) },
       { path: 'contact', element: guard('contacts.read', <Contact />) },
