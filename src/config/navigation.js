@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, CalendarCheck, Plane, Route, Tag, MapPin, Building2,
-  Radar, Bus, UserRound, Compass, BellRing, Users, Settings, Inbox, Ticket, Landmark, MessageSquare, PlaneTakeoff, Hotel,
+  Radar, Bus, UserRound, Compass, BellRing, Users, Settings, Inbox, Ticket, Landmark, MessageSquare, PlaneTakeoff, Hotel, Fuel, Layers, Truck,
 } from 'lucide-react';
 
 export const NAV = [
@@ -32,6 +32,10 @@ export const NAV = [
     { label: 'Bus', to: '/fleet/buses', icon: Bus, perm: 'fleet.read' },
     { label: 'Chauffeurs', to: '/fleet/drivers', icon: UserRound, perm: 'fleet.read' },
     { label: 'Alertes', to: '/fleet/alerts', icon: BellRing, perm: 'alerts.read' },
+    // Pages de Facturation, ouvertes sans nouvelle connexion (le serveur vérifie le même rôle)
+    { label: 'Carburant', to: '/facturation/fuel', icon: Fuel, role: 'fleet_manager' },
+    { label: 'Stock des pièces', to: '/facturation/stock', icon: Layers, role: 'fleet_manager' },
+    { label: 'Fournisseurs', to: '/facturation/suppliers', icon: Truck, role: 'fleet_manager' },
   ]},
   { section: 'Administration', items: [
     { label: 'Personnel', to: '/staff', icon: Users, perm: 'staff.manage' },

@@ -266,9 +266,9 @@ export default function AppShell() {
 
   const sections = useMemo(
     () => NAV
-      .map((s) => ({ ...s, items: s.items.filter((i) => !i.perm || can(i.perm)) }))
+      .map((s) => ({ ...s, items: s.items.filter((i) => (!i.perm || can(i.perm)) && (!i.role || i.role === user?.role)) }))
       .filter((s) => s.items.length > 0),
-    [can],
+    [can, user],
   );
 
   const badges = {

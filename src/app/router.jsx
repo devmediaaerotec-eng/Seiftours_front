@@ -30,6 +30,7 @@ const Staff             = lazy(() => import('@/features/staff/StaffPage'));
 const Settings          = lazy(() => import('@/features/settings/SettingsPage'));
 const TripRequests      = lazy(() => import('@/features/trip-requests/pages/TripRequestsPage'));
 const FlightRequests    = lazy(() => import('@/features/flight-requests/FlightRequestsPage'));
+const OpenFacturation   = lazy(() => import('@/features/facturation/OpenFacturation'));
 const Contact           = lazy(() => import('@/features/contact-messages/ContactMessagesPage'));
 // Même casse que le nom du fichier : ClientsPage.jsx
 const ClientsPage       = lazy(() => import('@/features/clients/ClientsPage'));
@@ -66,6 +67,8 @@ export const router = createBrowserRouter([
       { path: 'trip-requests',       element: guard('bookings.read', <TripRequests />) },
       { path: 'flight-requests',     element: guard('bookings.read', <FlightRequests />) },
       { path: 'fleet/transport',     element: guard(['fleet.read', 'bookings.read'], <TransportRequests />) },
+
+      { path: 'facturation/:page',   element: <OpenFacturation /> }, // rôle vérifié par le serveur
 
       { path: 'clients', element: guard('fleet.read', <ClientsPage />) },
       { path: 'contact', element: guard('contacts.read', <Contact />) },
